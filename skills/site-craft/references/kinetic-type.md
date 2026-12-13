@@ -4,7 +4,8 @@ When there's no picture, the type is the picture. Huge, variable, reacting to sc
 still readable by a screen reader.
 
 Live: [variable-biennale](https://ui.zhaoandrew.me/site-variable-biennale) ·
-[blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair) · components
+[blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair) ·
+[kinetic-soda](https://ui.zhaoandrew.me/site-kinetic-soda) (marquees in front of and behind a live can) · components
 [elastic-scatter-list](https://ui.zhaoandrew.me/elastic-scatter-list),
 [velocity-marquee](https://ui.zhaoandrew.me/velocity-marquee),
 [scramble-text](https://ui.zhaoandrew.me/scramble-text),

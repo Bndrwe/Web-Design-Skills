@@ -37,12 +37,12 @@ read the reference.
 |---|---|---|
 | one picture you travel through | [one-image-camera.md](references/one-image-camera.md) | [one-frame-painting](https://ui.zhaoandrew.me/site-one-frame-painting), [one-frame-desert](https://ui.zhaoandrew.me/site-one-frame-desert), [dither-meadow](https://ui.zhaoandrew.me/site-dither-meadow) |
 | one product you turn, open and take apart | [live-3d-object.md](references/live-3d-object.md) | [live-lens](https://ui.zhaoandrew.me/site-live-lens), [live-turntable](https://ui.zhaoandrew.me/site-live-turntable), [live-atomizer](https://ui.zhaoandrew.me/site-live-atomizer) |
-| a ride or a journey | [camera-ride.md](references/camera-ride.md) | [live-laptop](https://ui.zhaoandrew.me/site-live-laptop) for cue blending |
+| a ride or a journey | [camera-ride.md](references/camera-ride.md) | [fibre-ride](https://ui.zhaoandrew.me/site-fibre-ride) |
 | a rendered object without WebGL | [blender-pipeline.md](references/blender-pipeline.md) | [blender-hourglass](https://ui.zhaoandrew.me/site-blender-hourglass) |
 | a photo-real scene you don't have | [generated-imagery.md](references/generated-imagery.md) | [one-frame-desert](https://ui.zhaoandrew.me/site-one-frame-desert) |
 | retro, print or terminal | [dither-ascii.md](references/dither-ascii.md) | [ascii-summit](https://ui.zhaoandrew.me/site-ascii-summit), [dither-records](https://ui.zhaoandrew.me/site-dither-records) |
 | oil paint, made live | [impasto.md](references/impasto.md) | [impasto-night-city](https://ui.zhaoandrew.me/site-impasto-night-city), [impasto-sunset](https://ui.zhaoandrew.me/site-impasto-sunset) |
-| the type is the picture | [kinetic-type.md](references/kinetic-type.md) | [variable-biennale](https://ui.zhaoandrew.me/site-variable-biennale), [blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair) |
+| the type is the picture | [kinetic-type.md](references/kinetic-type.md) | [variable-biennale](https://ui.zhaoandrew.me/site-variable-biennale), [blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair), [kinetic-soda](https://ui.zhaoandrew.me/site-kinetic-soda) |
 | panels over a night sky | [glass.md](references/glass.md) | [glass-aurora](https://ui.zhaoandrew.me/site-glass-aurora) |
 
 ## 3. Type
