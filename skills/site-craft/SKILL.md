@@ -81,6 +81,25 @@ read the reference.
 | the type is the picture | [kinetic-type.md](references/kinetic-type.md) | [variable-biennale](https://ui.zhaoandrew.me/site-variable-biennale), [blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair), [kinetic-soda](https://ui.zhaoandrew.me/site-kinetic-soda) |
 | panels over a night sky | [glass.md](references/glass.md) | [glass-aurora](https://ui.zhaoandrew.me/site-glass-aurora) |
 
+### Illustrated journeys and glass studios
+
+For a dreamscape, choose one moving subject. Study `site-sky-whale` for a painted sky or
+`site-cloud-tram` for a dithered journey. Use `sky-whale` or `cloud-tram` when only the
+scene is needed. If lookup fails, draw the distant landscape once on a seeded canvas,
+place the subject in a separate layer, and map chapter progress to its transform. Give
+a standalone scene a keyboard range control. Pause offscreen and keep a single composed
+pose for reduced motion while leaving the story and manual controls usable.
+
+For a glass product studio, study `site-glass-kiln`. Build the object with a silhouette,
+rim, internal highlights and contact shadow. Frost the controls over the scene. Check
+contrast over the brightest tint and supply a solid surface when blur is unsupported
+or transparency is reduced. Drive the drawing, labels and export from the same choices.
+
+Check eight positions from start to finish at 390 and 1440 px. Confirm the subject moves
+relative to its surroundings, stays attached to its supports, clears the copy, and yields
+to the final action. Verify the final action by playing the sound or opening the exported
+file. Repeat with reduced motion and confirm the scene holds still.
+
 ## 3. Type
 
 - Every site gets its own pair from Google Fonts: a display face with character and a quiet text
