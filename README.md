@@ -70,8 +70,13 @@ skill as `site-craft`, first in its default design pack. Its `design_brief` tool
 agent at the andrui sites that use the technique it needs, and at 1,000+ components and sites it can
 install or rebuild.
 
+The skill starts with `design_brief` and asks the agent to run `deslop_check` before delivery.
+Review flagged lines in context. Keep private work local and use the checklist when offline.
+The [3D modelling guide](skills/site-craft/references/modelling-3d.md) covers geometry, pivots,
+materials, instancing and fitting the camera on phones.
+
 ```sh
-claude mcp add --transport http ui https://ui.zhaoandrew.me/mcp
+claude mcp add --transport http andrui https://ui.zhaoandrew.me/mcp
 ```
 
 Setup for Cursor, VS Code, Windsurf and Claude Desktop: [ui.zhaoandrew.me/mcp-setup](https://ui.zhaoandrew.me/mcp-setup).
