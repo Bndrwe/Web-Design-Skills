@@ -63,15 +63,17 @@ them. For tools that don't, paste `SKILL.md` into your rules file and keep `refe
 Then ask for a site the way you'd ask a person: *"a landing page for a ceramics studio in Margate,
 one bowl on the wheel, calm"*. The skill kicks in on its own.
 
-## Use it with the andrui MCP
+## Optional: the andrui MCP
 
 The [andrui MCP server](https://ui.zhaoandrew.me/mcp-setup) is free, keyless, and serves this same
 skill as `site-craft`, first in its default design pack. Its `design_brief` tool also points your
 agent at the andrui sites that use the technique it needs, and at 1,000+ components and sites it can
 install or rebuild.
 
-The skill starts with `design_brief` and asks the agent to run `deslop_check` before delivery.
-Review flagged lines in context. Keep private work local and use the checklist when offline.
+The skill works fully without it. When the server is available, the skill starts with
+`design_brief` and runs `deslop_check` before delivery. If the server is missing or a call fails,
+it falls back on its own: it writes the direction itself, builds from the recipes in the skill, and
+runs the de-slop checklist by hand. Private work always stays local.
 The [3D modelling guide](skills/site-craft/references/modelling-3d.md) covers geometry, pivots,
 materials, instancing and fitting the camera on phones.
 

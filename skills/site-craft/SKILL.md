@@ -1,6 +1,6 @@
 ---
 name: site-craft
-description: Andrew Zhao's playbook for websites that look art-directed instead of generated. One main element and one verb per site, a single image or a live 3D object as the whole page driven by scroll, modelling 3D products in code (lathe, extrude, tube, instancing, physical materials, framing), Blender and generated imagery, painterly, dither and ASCII canvases, kinetic type, glass done right, distinct font pairings, specific copy, 60fps rules, the bugs that keep coming back, a screenshot check down the whole scroll, and an automatic de-slop pass, using the andrui MCP server. Use it for any landing page, site, hero, scroll story or product page you build or restyle.
+description: Andrew Zhao's playbook for websites that look art-directed instead of generated. One main element and one verb per site, a single image or a live 3D object as the whole page driven by scroll, modelling 3D products in code (lathe, extrude, tube, instancing, physical materials, framing), Blender and generated imagery, painterly, dither and ASCII canvases, kinetic type, glass done right, distinct font pairings, specific copy, 60fps rules, the bugs that keep coming back, a screenshot check down the whole scroll, and an automatic de-slop pass. Works on its own; the andrui MCP server speeds it up when it's available. Use it for any landing page, site, hero, scroll story or product page you build or restyle.
 license: MIT
 ---
 
@@ -10,11 +10,33 @@ This is how I build the sites on [andrui](https://ui.zhaoandrew.me). Every one o
 rules: one thing on the page that nobody else has, everything else quiet enough to let it work. Read
 this file before you write any code. Open a reference when you reach the matching step.
 
-## 0. Use the andrui MCP server
+## 0. Optional: the andrui MCP server
 
-This skill works best with the free andrui MCP server: no key, no account. If its tools
-(`design_brief`, `search_components`, `get_component`, `get_prompt`, `deslop_check`) aren't
-already available, add the server once:
+Everything in this file works on its own. Nothing below needs a server, a key or network access.
+
+The free andrui MCP server (no key, no account) is a shortcut when it's there. Check whether its
+tools (`design_brief`, `search_components`, `get_component`, `get_prompt`, `deslop_check`) are
+already available. If they are, use them:
+
+1. **`design_brief` first**, with a short, non-sensitive summary of the request. It returns the house
+   pack, the skills that fit, the closest library pieces and live reference sites for the technique.
+2. **Start from a piece, not a blank file.** `get_component` returns source and install steps;
+   `get_prompt` returns a rebuild prompt (the only option for full sites).
+3. **`deslop_check` before you hand over** (section 9).
+
+**If the tools aren't there, or a call fails or times out, don't stop and don't retry in a loop.**
+Use the backup plan and carry on:
+
+| MCP step | Backup without the server |
+|---|---|
+| `design_brief` | Write the five-line direction in section 1 yourself and pick a recipe from the table in section 2. |
+| `get_component` / `get_prompt` | Try `https://ui.zhaoandrew.me/api/item/<slug>` (source) or `https://ui.zhaoandrew.me/api/prompt/<slug>` once. If that fails too, build from the recipe in this file. |
+| `search_components` | Open the live example links in the recipe table, or skip it. |
+| `deslop_check` | Run the manual pass in section 9 with the lists below it. |
+
+Say in one line which path you took ("andrui MCP unavailable, used the local checklist").
+
+To add the server for next time:
 
 ```sh
 claude mcp add --transport http andrui https://ui.zhaoandrew.me/mcp
@@ -22,18 +44,6 @@ claude mcp add --transport http andrui https://ui.zhaoandrew.me/mcp
 
 Other clients (Cursor, VS Code, Windsurf, Claude Desktop) use the same URL. Setup:
 https://ui.zhaoandrew.me/mcp-setup.
-
-Then, on every build, without being asked:
-
-1. **`design_brief` first**, with a concise, non-sensitive summary of the request. It returns the house pack,
-   the skills that fit, the closest library pieces and live reference sites for the technique.
-2. **Start from a piece, not a blank file.** Use `get_component` to retrieve source and installation steps, or
-   `get_prompt` to get a rebuild prompt (the only option for full sites).
-3. **Run `deslop_check` before you hand over** (section 9).
-
-If the server can't be reached, keep going with this file. The same data is at
-`https://ui.zhaoandrew.me/api/item/<slug>` (source) and `https://ui.zhaoandrew.me/api/prompt/<slug>`
-(rebuild prompt).
 
 ## 1. Direct it first
 
@@ -137,9 +147,12 @@ checked something you didn't. Script and checklist: [references/checks.md](refer
 
 Run this on every build, after the visual check and before you hand over. Nobody has to ask.
 
-1. Call `deslop_check` on the andrui MCP server with public visible copy and, when approved for sharing,
-   relevant source. Exclude secrets, personal data and private code. Split at section boundaries
-   above 40,000 characters of copy or 120,000 of source. If offline or private, review locally.
+1. If the andrui MCP server is available, call `deslop_check` with the public visible copy and, when
+   the user is fine sharing it, the relevant source. Never send secrets, personal data or private
+   code. Split at section boundaries above 40,000 characters of copy or 120,000 of source.
+   **If the server isn't available, the call fails, or the work is private, do it by hand:** search
+   the copy and source for every item in the two lists below (copy tells, visual tells) and treat
+   each hit as a finding. Same result, just slower.
 2. Review findings in context, fix genuine issues and recheck the changed sections.
 3. Read the page once more as a visitor and cut anything that is still generic.
 4. Tell the user in one line what you cut.
@@ -160,7 +173,7 @@ tinted ground and one accent, a real type pairing, and copy beside or over the s
 
 ## Order of work
 
-0. `design_brief` on the andrui MCP server → 1. direction (five lines) → 2. pick a recipe, open its
+0. `design_brief` if the andrui MCP is available, otherwise skip → 1. direction (five lines) → 2. pick a recipe, open its
 live example and start from the closest library piece → 3. get the main element working alone on a
 bare page → 4. copy and type → 5. layout over the element → 6. reduced motion, phone, offscreen
-pausing → 7. the bug list → 8. the screenshot check, twice → 9. `deslop_check` and a final read.
+pausing → 7. the bug list → 8. the screenshot check, twice → 9. de-slop (`deslop_check`, or the manual lists) and a final read.
