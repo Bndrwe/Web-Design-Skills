@@ -1,85 +1,81 @@
-# Make a site worth exploring
+# Web Design Skills
 
-Here are some sites I made. Click any of them to watch the full video.
+**site-craft** is the skill I use to build every site on [andrui](https://ui.zhaoandrew.me). Give it
+to your coding agent and the next landing page it makes has a main element, a verb, a real font
+pairing and copy that sounds like somebody wrote it, and it gets checked at 60fps before it's called
+done.
 
-**Haskap**, a landing page you scroll through
+<p>
+  <a href="https://ui.zhaoandrew.me/site-one-frame-painting"><img src="media/one-frame-painting.webp" width="49%" alt="One painting as the whole page, scroll walks the camera through it"></a>
+  <a href="https://ui.zhaoandrew.me/site-live-lens"><img src="media/live-lens.webp" width="49%" alt="A live 3D lens that turns and comes apart as you scroll"></a>
+  <a href="https://ui.zhaoandrew.me/site-one-frame-desert"><img src="media/one-frame-desert.webp" width="49%" alt="One photo of dunes, pushed into from gold light to night"></a>
+  <a href="https://ui.zhaoandrew.me/site-blender-hourglass"><img src="media/blender-hourglass.webp" width="49%" alt="A rendered hourglass turned by scroll"></a>
+  <a href="https://ui.zhaoandrew.me/site-impasto-night-city"><img src="media/impasto-night-city.webp" width="49%" alt="A street that paints itself stroke by stroke"></a>
+  <a href="https://ui.zhaoandrew.me/site-live-turntable"><img src="media/live-turntable.webp" width="49%" alt="A live record player, hold to drop the needle"></a>
+  <a href="https://ui.zhaoandrew.me/site-dither-meadow"><img src="media/dither-meadow.webp" width="49%" alt="A dithered hill you dive into on scroll"></a>
+  <a href="https://ui.zhaoandrew.me/site-blackletter-fair"><img src="media/blackletter-fair.webp" width="49%" alt="A print fair poster in blackletter and overprinted ink"></a>
+</p>
 
-[![Scrolling through a dark landing page](media/scroll-preview.webp)](media/scroll-site.mp4)
+Every one of those is live. Click one, scroll it to the end, then read the recipe that built it.
 
-**My portfolio**, a room you click around in
+## What's in it
 
-[![Clicking around a toon-shaded room at night](media/room-preview.webp)](media/room-site.mp4)
+One skill, [`skills/site-craft`](skills/site-craft/SKILL.md), with a short core file and a folder of
+references the agent opens when it needs them.
 
-**HeyTea**, a remake of a drink shop site
+- **Direction.** One main element, one verb, the first second, three mood words, one style plus one accent.
+- **Recipes, with code and a live example each:**
+  - [one image as the whole page](skills/site-craft/references/one-image-camera.md), with clamped cover-pan math, CSS scroll timelines and a rAF fallback
+  - [one live three.js object](skills/site-craft/references/live-3d-object.md), with a scroll cue list, PMREM studio light, exploded view, hold-to with Web Audio, blueprint mode, adaptive DPR and dispose-offscreen
+  - [a camera ride along a spline](skills/site-craft/references/camera-ride.md)
+  - [Blender, headless](skills/site-craft/references/blender-pipeline.md), to a GLB or a transparent turntable frame sequence
+  - [generated imagery](skills/site-craft/references/generated-imagery.md) with Nano Banana / Gemini image: prompt patterns, no people, no logos
+  - [dither and ASCII](skills/site-craft/references/dither-ascii.md) canvases
+  - [procedural impasto painting](skills/site-craft/references/impasto.md) with a stroke budget
+  - [kinetic type](skills/site-craft/references/kinetic-type.md): velocity marquees, split letters, scramble, text on a path
+  - [glass](skills/site-craft/references/glass.md) that stays readable
+- **[Typography](skills/site-craft/references/typography.md).** A different Google Fonts pair for every site, the pairings that worked, and the defaults that are banned.
+- **[Copy](skills/site-craft/references/copy.md)** that's specific and original. No lorem, no "elevate".
+- **[Layout](skills/site-craft/references/layout.md).** No cards. Text sits on the image.
+- **[60fps](skills/site-craft/references/performance.md).** Transform and opacity only, pause offscreen, a real still for reduced motion.
+- **[Bugs I keep fixing](skills/site-craft/references/bugs.md).** `:where()` resets, trig in SVG vs hydration, `overflow-x: clip` around sticky, no `Date` or `Math.random` in render, aspect-ratio shrinking sticky stages.
+- **[Checks](skills/site-craft/references/checks.md).** Screenshots at 1440 and 390 across 8 scroll positions, overflow, broken-image and invisible-text checks, and no claiming a check that didn't run.
 
-[![Switching drinks and opening the order panel on a drink shop site](media/heytea-preview.webp)](media/heytea.mp4)
+## Install
 
-## 1. Visualize it first
+**Claude Code**, for every project:
 
-Before you open any tool, picture the site. What's the first thing someone sees, and how should it make them feel?
+```sh
+npx degit Bndrwe/Web-Design-Skills/skills/site-craft ~/.claude/skills/site-craft
+```
 
-- Collect references from sites, games, films and photos you like. Screenshot everything, then look for what they have in common.
-- Choose a style. Toon-shaded, photoreal, flat and minimal, hand-drawn: pick one main style that fits the feeling. A second style can add texture if you keep it small, like ASCII art in the background or on a few details. Use one main look and one accent.
-- Make a few mood images with an image model, or sketch on paper. They don't need to be good. They just need to show the feeling.
-- Decide what someone sees and feels in the first second. If that moment is weak, a lot of people won't stay for the rest.
-- Figure out what you'll need before you build and make a list of those items. That might be images, Blender models, video clips, fonts, icons.
+or just for one project:
 
-## 2. Build it around one thing
+```sh
+npx degit Bndrwe/Web-Design-Skills/skills/site-craft .claude/skills/site-craft
+```
 
-A drink, a night sky, a room. Pick the one thing that carries the site and let everything else support it. When every section has its own idea, nothing stands out.
+No degit? Clone the repo and copy the `skills/site-craft` folder into `~/.claude/skills/` or your
+project's `.claude/skills/`. It's a standard [Agent Skills](https://agentskills.io) folder
+(`SKILL.md` with `name` and `description`, plus `references/`), so it works in any tool that reads
+them. For tools that don't, paste `SKILL.md` into your rules file and keep `references/` next to it.
 
-The site should be intuitive. People should know where to go without being told.
+Then ask for a site the way you'd ask a person: *"a landing page for a ceramics studio in Margate,
+one bowl on the wheel, calm"*. The skill kicks in on its own.
 
-## 3. Decide how people move
+## Use it with the andrui MCP
 
-**Scroll** works like a story. Each section follows the last, and the page can change as you go, with text fading in and the background shifting behind it. It's good when you have something to explain in order.
+The [andrui MCP server](https://ui.zhaoandrew.me/mcp-setup) is free, keyless, and serves this same
+skill as `site-craft`, first in its default design pack. Its `design_brief` tool also points your
+agent at the andrui sites that use the technique it needs, and at 1,000+ components and sites it can
+install or rebuild.
 
-**Click** works like a game. People see everything at once and open things in any order. It's good when you want people to poke around.
+```sh
+claude mcp add --transport http ui https://ui.zhaoandrew.me/mcp
+```
 
-Pick one way to move and commit to it.
+Setup for Cursor, VS Code, Windsurf and Claude Desktop: [ui.zhaoandrew.me/mcp-setup](https://ui.zhaoandrew.me/mcp-setup).
 
-## 4. Rough it out, then style it
+## License
 
-Start with gray boxes, whether that's a page layout or a 3D blockout. Get the order, the spacing and what's on screen right before you add any detail. Most of what feels wrong early on is layout.
-
-Then choose one look and keep everything in it, with the same colors, fonts and spacing throughout. A site feels designed when nothing breaks its rules.
-
-## 5. Make the motion smooth
-
-Run at 60 fps or don't animate. Ease every move in and out, and make each transition end exactly where the next one starts so you never see the cut.
-
-Use tools like [animejs](https://animejs.com/) to help you with animations. 
-
-Small motion goes a long way. Something drifting in the background or a hover that lifts a card a little makes a page feel alive, and it holds up better than a big animation that plays once.
-
-## 6. Make every action answer
-
-Hovering, clicking and scrolling should all get an instant response. If nothing happens for half a second, people assume it's broken.
-
-Add small rewards for people who poke around, like something that moves when you click it. And always give them a way back, with Esc, a back button or a close icon.
-
-## 7. Keep the words big and few
-
-Use real text instead of text baked into images, so it stays sharp and searchable. Use big, bold type and short copy, and pair one expressive font with one plain one.
-
-Let the design do most of the talking. If a section needs a long paragraph to explain itself, rethink the section.
-
-## 8. Test it on a phone, then cut
-
-Some people will see it on a phone first. Design the phone layout on its own instead of squeezing the desktop one, and show something right away while the heavy files load.
-
-Then hand it to a friend and watch them use it without saying anything. Wherever they hesitate is where it's confusing. Cut anything that feels too complex or looks AI-made, even if it took you hours.
-
-## Skills
-
-The [`skills`](skills) folder has Claude skills that walk you through this guide: [`site-concept`](skills/site-concept/SKILL.md) for steps 1 to 3, [`site-build`](skills/site-build/SKILL.md) for 4 to 7 and [`site-review`](skills/site-review/SKILL.md) for 8. Copy them into `.claude/skills/` in your project.
-
-## Working with Claude
-
-Use Claude to help you build it, but the creative part is still on you. It can write the code and run the renders. The idea, the feeling and knowing when something's off have to come from you.
-
-Don't be a lazy bum.
-
----
-
-Andrew Zhao | [my site](https://zhaoandrew.me)
+MIT. Use it, fork it, ship sites with it.

@@ -1,0 +1,114 @@
+---
+name: site-craft
+description: Andrew Zhao's playbook for websites that look art-directed instead of generated. One main element and one verb per site, a single image or a live 3D object as the whole page driven by scroll, Blender and generated imagery, painterly, dither and ASCII canvases, kinetic type, glass done right, distinct font pairings, specific copy, 60fps rules, the bugs that keep coming back, and a screenshot check down the whole scroll. Use it for any landing page, site, hero, scroll story or product page you build or restyle.
+license: MIT
+---
+
+# site-craft
+
+This is how I build the sites on [andrui](https://ui.zhaoandrew.me). Every one of them follows the same
+rules: one thing on the page that nobody else has, everything else quiet enough to let it work. Read
+this file before you write any code. Open a reference when you reach the matching step.
+
+## 1. Direct it first
+
+Write these five lines before anything else, and show them to the user in two sentences:
+
+1. **The main element.** One thing the page is about: one image, one object, one word, one canvas.
+   A painting, a lens, an hourglass, a meadow. Not "a hero section and some features".
+2. **The verb.** What that element does when the visitor scrolls, holds or points. *Scrolling walks
+   the camera across the painting. Holding the button opens the lens to f/1.4. The pointer melts
+   the ASCII back into the photo.* One verb per site. A second verb is a second site.
+3. **The first second.** What someone sees before they touch anything. It has to land on its own:
+   full-bleed subject, a headline set big, one line of copy, one action.
+4. **Three mood words**, concrete ones: *dusty, slow, brass* beats *modern, clean, bold*.
+5. **One style, one accent.** Pick a single look (one-image scroll, live 3D, painterly, dither,
+   ASCII, glass, type-led) and one accent colour from the subject itself. Never stack two looks.
+
+If you can't fill in line 2, you don't have a site yet. Details and worked examples:
+[references/direction.md](references/direction.md).
+
+## 2. Pick the recipe
+
+Each recipe has a code sketch and a live site to study. Open the site, scroll it to the end, then
+read the reference.
+
+| The page is... | Recipe | Live example |
+|---|---|---|
+| one picture you travel through | [one-image-camera.md](references/one-image-camera.md) | [one-frame-painting](https://ui.zhaoandrew.me/site-one-frame-painting), [one-frame-desert](https://ui.zhaoandrew.me/site-one-frame-desert), [dither-meadow](https://ui.zhaoandrew.me/site-dither-meadow) |
+| one product you turn, open and take apart | [live-3d-object.md](references/live-3d-object.md) | [live-lens](https://ui.zhaoandrew.me/site-live-lens), [live-turntable](https://ui.zhaoandrew.me/site-live-turntable), [live-atomizer](https://ui.zhaoandrew.me/site-live-atomizer) |
+| a ride or a journey | [camera-ride.md](references/camera-ride.md) | [live-laptop](https://ui.zhaoandrew.me/site-live-laptop) for cue blending |
+| a rendered object without WebGL | [blender-pipeline.md](references/blender-pipeline.md) | [blender-hourglass](https://ui.zhaoandrew.me/site-blender-hourglass) |
+| a photo-real scene you don't have | [generated-imagery.md](references/generated-imagery.md) | [one-frame-desert](https://ui.zhaoandrew.me/site-one-frame-desert) |
+| retro, print or terminal | [dither-ascii.md](references/dither-ascii.md) | [ascii-summit](https://ui.zhaoandrew.me/site-ascii-summit), [dither-records](https://ui.zhaoandrew.me/site-dither-records) |
+| oil paint, made live | [impasto.md](references/impasto.md) | [impasto-night-city](https://ui.zhaoandrew.me/site-impasto-night-city), [impasto-sunset](https://ui.zhaoandrew.me/site-impasto-sunset) |
+| the type is the picture | [kinetic-type.md](references/kinetic-type.md) | [variable-biennale](https://ui.zhaoandrew.me/site-variable-biennale), [blackletter-fair](https://ui.zhaoandrew.me/site-blackletter-fair) |
+| panels over a night sky | [glass.md](references/glass.md) | [glass-aurora](https://ui.zhaoandrew.me/site-glass-aurora) |
+
+## 3. Type
+
+- Every site gets its own pair from Google Fonts: a display face with character and a quiet text
+  face. Add a mono only for numbers and labels.
+- **Banned as the display face:** Inter, Roboto, Arial, Helvetica, Open Sans, Lato, Montserrat,
+  Poppins, system-ui. They are fine as fallbacks and nothing else.
+- Display: `clamp(56px, 11vw, 200px)`, line-height 0.86 to 0.95, tracking -0.02em to -0.045em.
+  Body: 16 to 19px at 1.6 to 1.75, max 36 to 65ch. Labels: 11px uppercase, tracked +0.16em to +0.24em.
+- One italic word inside a roman headline carries the emphasis ("Put the evening on *slow.*").
+- Pairings that worked, and how to choose: [references/typography.md](references/typography.md).
+
+## 4. Copy
+
+Write it like a person who has been there. Numbers with units, real-sounding places, materials,
+times of day. "Forty-one kilometres of sand, three camels, one guide" beats "An unforgettable
+journey". Buttons say what happens. No lorem, no "Feature 1", no emoji icons, no invented reviews, no
+unlock, elevate, seamless, empower, revolutionize. Ground rules and a rewrite drill:
+[references/copy.md](references/copy.md).
+
+## 5. Layout
+
+- **No cards.** Text sits straight on the image or the object, with a soft radial shadow behind the
+  block (not a box) so it reads.
+- Full-bleed stage, sticky, `100svh`. Copy scrolls over it in tall sections (105 to 120svh each), and
+  alternates left, right and centre, so the subject keeps showing between beats.
+- One huge line every few beats, set alone, centred, `text-wrap: balance`.
+- Design the 390px layout on purpose: on a phone everything goes left-aligned and the subject moves
+  up or down out of the way of the text, not under it.
+- More: [references/layout.md](references/layout.md).
+
+## 6. 60fps or it didn't happen
+
+- Animate `transform`, `opacity`, `filter` on small layers, and CSS custom properties that feed them.
+  Never animate width, height, top, left, box-shadow or blur radius on big areas.
+- CSS scroll-driven animations first (`animation-timeline: view()` inside
+  `@supports` and `prefers-reduced-motion: no-preference`), one rAF loop as the fallback.
+- Pause everything offscreen: IntersectionObserver gates every loop, WebGL renders on demand and is
+  disposed when it leaves the screen, `document.hidden` stops it all.
+- Reduced motion gets a designed still, not a broken animation: the hero frame, the first cue, the
+  painting drawn instantly.
+- Budgets, adaptive DPR and the details: [references/performance.md](references/performance.md).
+
+## 7. Bugs I keep fixing
+
+Check these before you call anything done. Full write-ups: [references/bugs.md](references/bugs.md).
+
+- Reset with zero specificity, `:where(.site) :where(a, button) { color: inherit; font: inherit }`,
+  so your button classes win over the reset.
+- Round every trig or random value that ends up in SVG or style attributes (`Math.round(n * 10) / 10`),
+  or the server and the browser print different digits and hydration fails.
+- `overflow-x: clip` on the page root, never `overflow: hidden` on anything above a sticky element.
+- No `Date`, `Math.random` or `performance.now` during render. Seeded PRNG, or run it in an effect.
+- Don't let an `aspect-ratio` rule size a sticky stage: give the stage an explicit `height: 100svh`
+  and keep aspect ratios on the media inside it.
+
+## 8. Check it like a visitor
+
+Screenshot at 1440x900 and 390x844 at 8 scroll positions each (0 to 100%), plus one run with
+reduced motion. At each shot: is the subject in frame, did something change, can every line be read?
+Then run the overflow, broken-image and invisible-text checks. Fix, shoot again. Never say you
+checked something you didn't. Script and checklist: [references/checks.md](references/checks.md).
+
+## Order of work
+
+1. Direction (five lines) → 2. pick a recipe and open its live example → 3. get the main element
+working alone on a bare page → 4. copy and type → 5. layout over the element → 6. reduced motion,
+phone, offscreen pausing → 7. the bug list → 8. the screenshot check, twice.
